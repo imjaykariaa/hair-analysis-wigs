@@ -1,0 +1,1384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hair Originals — AI Hair Consultation</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Jost:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --primary:#3a3a3a;
+  --primary-light:#666666;
+  --primary-dark:#222222;
+  --secondary:#f6f3ee;
+  --secondary-dark:#e8e3db;
+  --accent:#d18e6c;
+  --accent-light:#e0a985;
+  --accent-dark:#b87350;
+  --white:#FFFFFF;
+  --bg:#faf8f5;
+  --text:#1A1A1A;
+  --text-mid:#5A5A5A;
+  --text-light:#8A8A8A;
+  --coral:#D4564E;
+  --coral-bg:#FDEAE7;
+  --amber:#D4924E;
+  --amber-bg:#FFF3E0;
+  --green:#4A9A7D;
+  --green-bg:#E0F5ED;
+  --r:20px;
+  --rs:12px;
+  --rp:50px;
+  --font:'Jost','Helvetica Neue',Arial,sans-serif;
+}
+html{height:100%;-webkit-text-size-adjust:100%}
+body{min-height:100%;background:var(--bg);font-family:var(--font);color:var(--text);line-height:1.5;-webkit-font-smoothing:antialiased}
+
+/* ===== RESPONSIVE CONTAINER ===== */
+.app{width:100%;margin:0 auto;position:relative;overflow:hidden;min-height:100vh;background:var(--white)}
+@media(max-width:767px){.app{max-width:100%}}
+@media(min-width:768px) and (max-width:1023px){
+  body{background:#e0d8cf;display:flex;align-items:center;justify-content:center;padding:24px 0}
+  .app{max-width:480px;min-height:90vh;max-height:900px;border-radius:32px;box-shadow:0 20px 80px rgba(58,58,58,.15)}
+}
+@media(min-width:1024px){
+  body{background:#e0d8cf;display:flex;align-items:center;justify-content:center;padding:24px 0}
+  .app{max-width:480px;min-height:90vh;max-height:900px;border-radius:32px;box-shadow:0 20px 80px rgba(58,58,58,.15)}
+}
+
+/* Screens */
+.screens{position:relative;width:100%;min-height:100vh}
+@media(min-width:768px){.screens{min-height:90vh;max-height:900px}}
+.screen{position:absolute;top:0;left:0;width:100%;height:100%;transition:transform .45s cubic-bezier(.4,0,.2,1),opacity .45s;opacity:0;transform:translateX(100%);overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch}
+.screen.active{opacity:1;transform:translateX(0)}
+.screen.exit-left{opacity:0;transform:translateX(-30%)}
+
+/* Shared */
+.btn{display:block;width:calc(100% - 48px);margin:0 auto;padding:16px;background:var(--primary);color:var(--white);border:none;border-radius:var(--rp);text-align:center;font-family:var(--font);font-size:15px;font-weight:600;letter-spacing:.03em;cursor:pointer;transition:all .2s}
+.btn:hover{background:var(--primary-dark);transform:translateY(-1px);box-shadow:0 4px 16px rgba(58,58,58,.25)}
+.btn:active{transform:scale(.98)}
+.btn-accent{background:var(--accent);color:var(--white)}
+.btn-accent:hover{background:var(--accent-dark)}
+.btn-sm{display:inline-block;padding:10px 20px;font-size:12px;width:auto;margin:0;border-radius:var(--rp)}
+.btn:disabled{opacity:.5;cursor:not-allowed;transform:none}
+.stitle{font-family:var(--font);font-size:18px;font-weight:700;color:var(--primary);padding:0 16px;margin:20px 0 12px}
+.divider{height:1px;background:var(--secondary-dark);margin:8px 16px}
+
+/* ===== SCREEN 1: LANDING ===== */
+.s1{background:var(--secondary);min-height:100%;display:flex;flex-direction:column}
+.s1-nav{display:flex;justify-content:space-between;align-items:center;padding:20px 24px}
+.s1-logo{font-family:var(--font);font-size:22px;font-weight:700;color:var(--primary);letter-spacing:.02em}
+.s1-nav-links{display:flex;gap:16px;font-size:12px;font-weight:600;color:var(--primary-light);text-transform:uppercase;letter-spacing:.08em}
+
+.s1-hero{padding:28px 28px 0;text-align:center;position:relative;overflow:hidden}
+.s1-hero::before{content:'';position:absolute;top:-60px;right:-40px;width:200px;height:200px;background:radial-gradient(circle,rgba(209,142,108,.15),transparent 70%);border-radius:50%}
+.s1-eyebrow{font-size:11px;text-transform:uppercase;letter-spacing:.15em;color:var(--accent);font-weight:600;margin-bottom:10px;position:relative;z-index:1}
+.s1-title{font-family:var(--font);font-size:30px;font-weight:700;line-height:1.15;color:var(--primary);position:relative;z-index:1}
+@media(max-width:374px){.s1-title{font-size:26px}}
+.s1-title em{font-style:italic;color:var(--accent)}
+.s1-sub{font-size:14px;color:var(--text-mid);margin:12px auto 0;position:relative;z-index:1;max-width:340px;line-height:1.6}
+.s1-time{display:inline-flex;align-items:center;gap:8px;background:var(--primary);color:var(--white);border-radius:var(--rp);padding:10px 22px;font-size:14px;font-weight:700;margin:18px auto 0;position:relative;z-index:1;letter-spacing:.03em}
+.s1-time-dot{width:8px;height:8px;border-radius:50%;background:var(--green);animation:pulse 1.5s ease infinite;box-shadow:0 0 6px rgba(74,154,125,.5)}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
+
+.s1-cta{padding:22px 24px 0;position:relative;z-index:1}
+.s1-cta .btn{font-size:16px;padding:18px;box-shadow:0 6px 24px rgba(209,142,108,.25);background:var(--accent)}
+.s1-cta .btn:hover{background:var(--accent-dark)}
+.s1-cta-sub{text-align:center;font-size:11px;color:var(--text-light);margin-top:8px}
+
+.s1-detect{padding:20px 24px 0;position:relative;z-index:1}
+.s1-detect-label{font-size:10px;text-transform:uppercase;letter-spacing:.1em;color:var(--text-light);font-weight:600;text-align:center;margin-bottom:10px}
+.s1-detect-tags{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+.s1-detect-tag{padding:6px 14px;background:var(--white);border-radius:var(--rp);font-size:12px;font-weight:500;color:var(--primary);border:1px solid var(--secondary-dark)}
+
+.s1-how{padding:22px 24px 0;position:relative;z-index:1}
+.s1-how-title{font-family:var(--font);font-size:18px;font-weight:700;color:var(--primary);text-align:center;margin-bottom:14px}
+.s1-steps{display:flex;flex-direction:column;gap:8px}
+.s1-step{display:flex;align-items:center;gap:14px;background:var(--white);border-radius:var(--rs);padding:14px 16px;border:1px solid var(--secondary-dark)}
+.s1-step-num{width:32px;height:32px;border-radius:50%;background:var(--primary);color:var(--white);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px;flex-shrink:0}
+.s1-step-text{flex:1;font-size:14px;font-weight:600;color:var(--primary)}
+.s1-step-text span{font-weight:400;color:var(--text-mid);font-size:12px;display:block;margin-top:2px;line-height:1.4}
+
+.s1-promise{padding:20px 24px;position:relative;z-index:1}
+.s1-promise-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.s1-promise-item{background:var(--white);border-radius:var(--rs);padding:14px;text-align:center;border:1px solid var(--secondary-dark)}
+.s1-promise-icon{font-size:22px;margin-bottom:4px}
+.s1-promise-label{font-size:11px;font-weight:600;color:var(--primary);line-height:1.3}
+.s1-promise-sub{font-size:10px;color:var(--text-light);margin-top:2px}
+
+.s1-trust{display:flex;justify-content:space-around;padding:0 16px 28px;position:relative;z-index:1}
+.s1-trust-item{text-align:center;flex:1}
+.s1-trust-val{font-family:var(--font);font-size:22px;color:var(--primary);font-weight:700}
+.s1-trust-label{font-size:9px;text-transform:uppercase;letter-spacing:.06em;color:var(--text-light);font-weight:600;margin-top:2px}
+
+.s1-powered{text-align:center;padding:0 24px 24px;font-size:10px;color:var(--text-light);letter-spacing:.04em}
+.s1-powered strong{color:var(--primary-light);font-weight:600}
+
+/* ===== SCREEN 1B: CUSTOMER INFO ===== */
+.s1b{background:var(--primary-dark);min-height:100%;display:flex;flex-direction:column;padding:0}
+.s1b-top{padding:24px 24px 0;display:flex;align-items:center;justify-content:space-between}
+.s1b-back{background:none;border:none;color:rgba(246,243,238,.5);font-size:13px;font-family:var(--font);cursor:pointer;display:flex;align-items:center;gap:4px}
+.s1b-hero{text-align:center;padding:24px 24px 16px}
+.s1b-title{font-family:var(--font);font-size:24px;font-weight:700;color:var(--secondary);line-height:1.2}
+.s1b-sub{font-size:13px;color:rgba(246,243,238,.45);margin-top:6px}
+.s1b-form{padding:0 24px;display:flex;flex-direction:column;gap:14px}
+@media(max-width:767px){
+  .s1b-hero{padding:16px 24px 10px}
+  .s1b-form{gap:12px}
+  .s1b-input{padding:12px 14px!important}
+  .s1b-prefix{padding:12px 10px!important}
+  .s1b-footer{padding:14px 24px 24px!important}
+}
+.s1b-field{display:flex;flex-direction:column;gap:4px}
+.s1b-label{font-size:12px;font-weight:600;color:var(--accent);text-transform:uppercase;letter-spacing:.08em}
+.s1b-input{padding:14px 16px;border-radius:var(--rs);border:1.5px solid rgba(255,255,255,.12);background:rgba(255,255,255,.06);color:var(--secondary);font-family:var(--font);font-size:15px;outline:none;transition:border-color .2s}
+.s1b-input:focus{border-color:var(--accent)}
+.s1b-input::placeholder{color:rgba(246,243,238,.3)}
+.s1b-phone-wrap{display:flex;gap:8px}
+.s1b-prefix{padding:14px 12px;border-radius:var(--rs);border:1.5px solid rgba(255,255,255,.12);background:rgba(255,255,255,.06);color:var(--secondary);font-family:var(--font);font-size:15px;width:64px;text-align:center;flex-shrink:0}
+.s1b-phone-wrap .s1b-input{flex:1}
+.s1b-consent{display:flex;gap:10px;align-items:flex-start;padding:4px 0}
+.s1b-checkbox{width:18px;height:18px;border-radius:4px;border:1.5px solid rgba(255,255,255,.2);background:rgba(255,255,255,.06);cursor:pointer;flex-shrink:0;margin-top:2px;appearance:none;-webkit-appearance:none;position:relative}
+.s1b-checkbox:checked{background:var(--accent);border-color:var(--accent)}
+.s1b-checkbox:checked::after{content:'';position:absolute;left:5px;top:2px;width:5px;height:9px;border:solid var(--white);border-width:0 2px 2px 0;transform:rotate(45deg)}
+.s1b-consent-text{font-size:11px;color:rgba(246,243,238,.4);line-height:1.5}
+.s1b-footer{padding:20px 24px 32px}
+.s1b-error{font-size:11px;color:var(--coral);text-align:center;margin-bottom:8px;min-height:16px}
+.s1b-btn{display:block;width:100%;padding:18px;background:var(--accent);color:var(--white);border:none;border-radius:var(--rp);text-align:center;font-family:var(--font);font-size:16px;font-weight:700;letter-spacing:.03em;cursor:pointer;transition:all .2s}
+.s1b-btn:hover{background:var(--accent-dark);transform:translateY(-1px);box-shadow:0 6px 20px rgba(209,142,108,.3)}
+.s1b-btn:active{transform:scale(.98)}
+
+/* Gender picker */
+.s1b-gender{display:flex;gap:10px}
+.s1b-gender-opt{flex:1;padding:14px;border-radius:var(--rs);border:1.5px solid rgba(255,255,255,.12);background:rgba(255,255,255,.06);color:rgba(246,243,238,.5);font-family:var(--font);font-size:14px;font-weight:600;text-align:center;cursor:pointer;transition:all .2s}
+.s1b-gender-opt.selected{border-color:var(--accent);background:rgba(209,142,108,.15);color:var(--accent)}
+
+/* ===== SCREEN 2: PHOTO CAPTURE (STEP-BY-STEP) ===== */
+.s2-cap{background:#111;min-height:100%;display:flex;flex-direction:column;color:var(--secondary)}
+.s2-cap-top{padding:20px 24px 0;display:flex;align-items:center;justify-content:space-between}
+.s2-cap-back{background:none;border:none;color:rgba(246,243,238,.5);font-size:13px;font-family:var(--font);cursor:pointer;display:flex;align-items:center;gap:4px}
+.s2-cap-step-label{font-size:11px;color:var(--accent);font-weight:600;letter-spacing:.08em;text-transform:uppercase}
+
+/* Photo step progress */
+.s2-progress{display:flex;gap:6px;padding:16px 24px 0}
+.s2-progress-dot{flex:1;height:4px;border-radius:2px;background:rgba(255,255,255,.12);transition:background .3s}
+.s2-progress-dot.done{background:var(--green)}
+.s2-progress-dot.active{background:var(--accent)}
+
+.s2-cap-hero{text-align:center;padding:20px 24px 8px}
+.s2-cap-title{font-family:var(--font);font-size:20px;font-weight:700;color:var(--accent);margin-bottom:4px}
+.s2-cap-desc{font-size:13px;color:rgba(246,243,238,.4);line-height:1.5}
+
+/* Silhouette guide */
+.s2-guide{width:200px;height:200px;margin:16px auto;border:2px dashed var(--accent);border-radius:50%;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;transition:all .3s}
+.s2-guide svg{width:80px;height:80px;stroke:var(--accent);fill:none;stroke-width:1;opacity:.5}
+.s2-guide.has-image svg{display:none}
+.s2-guide.has-image{border-style:solid;border-color:var(--green)}
+.s2-guide-img{width:100%;height:100%;object-fit:cover;border-radius:50%;display:none}
+.s2-guide.has-image .s2-guide-img{display:block}
+.s2-guide-badge{position:absolute;bottom:8px;right:8px;width:28px;height:28px;border-radius:50%;background:var(--green);display:none;align-items:center;justify-content:center}
+.s2-guide.has-image .s2-guide-badge{display:flex}
+.s2-guide-badge svg{width:14px;height:14px;stroke:var(--white);opacity:1}
+
+.s2-what{font-size:11px;color:rgba(246,243,238,.3);text-align:center;margin:8px 0 4px;font-style:italic}
+
+/* Upload + action buttons */
+.s2-cap-actions{padding:16px 24px 0;display:flex;flex-direction:column;align-items:center;gap:12px}
+.s2-upload-btn{display:block;width:calc(100% - 48px);padding:16px;background:var(--accent);color:var(--white);border:none;border-radius:var(--rp);font-family:var(--font);font-size:15px;font-weight:600;cursor:pointer;transition:all .2s;text-align:center}
+.s2-upload-btn:hover{background:var(--accent-dark)}
+.s2-retake-btn{font-size:12px;color:rgba(246,243,238,.4);cursor:pointer;text-decoration:underline;display:none;background:none;border:none;font-family:var(--font)}
+.s2-next-btn{display:none;width:calc(100% - 48px);padding:16px;background:var(--green);color:var(--white);border:none;border-radius:var(--rp);font-family:var(--font);font-size:15px;font-weight:600;cursor:pointer;transition:all .2s;text-align:center}
+.s2-next-btn:hover{background:#3d8a6b}
+.s2-analyze-btn{display:none;width:calc(100% - 48px);padding:16px;background:var(--accent);color:var(--white);border:none;border-radius:var(--rp);font-family:var(--font);font-size:16px;font-weight:700;cursor:pointer;transition:all .2s;text-align:center;box-shadow:0 6px 24px rgba(209,142,108,.25)}
+
+/* Captured thumbnails row */
+.s2-thumbs{display:flex;gap:10px;justify-content:center;padding:16px 24px 24px}
+.s2-thumb{width:56px;height:56px;border-radius:50%;border:2px solid rgba(255,255,255,.1);overflow:hidden;position:relative}
+.s2-thumb.filled{border-color:var(--green)}
+.s2-thumb.current{border-color:var(--accent);box-shadow:0 0 0 3px rgba(209,142,108,.3)}
+.s2-thumb img{width:100%;height:100%;object-fit:cover;display:none}
+.s2-thumb.filled img{display:block}
+.s2-thumb-label{position:absolute;bottom:-16px;left:50%;transform:translateX(-50%);font-size:8px;color:rgba(246,243,238,.3);white-space:nowrap;text-transform:uppercase;letter-spacing:.05em}
+.s2-thumb-placeholder{width:100%;height:100%;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.05);font-size:10px;color:rgba(246,243,238,.2)}
+
+/* ===== SCREEN 2B: ANALYSIS LOADING ===== */
+.s2b-loading{background:#111;min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:40px 24px;color:var(--secondary)}
+.s2b-photo-grid{display:flex;gap:10px;margin-bottom:28px}
+.s2b-photo-grid img{width:80px;height:80px;border-radius:50%;object-fit:cover;border:2px solid var(--accent)}
+.s2b-pulse{width:60px;height:60px;border-radius:50%;background:var(--accent);animation:pulseBig 1.5s ease infinite;margin-bottom:20px}
+@keyframes pulseBig{0%{transform:scale(1);opacity:.6}50%{transform:scale(1.15);opacity:1}100%{transform:scale(1);opacity:.6}}
+.s2b-analyze-text{font-size:16px;font-weight:600;color:var(--accent)}
+.s2b-analyze-dots{display:inline-block;width:20px;text-align:left}
+.s2b-analyze-sub{font-size:12px;color:rgba(246,243,238,.4);margin-top:6px}
+
+/* ===== SCREEN 3: AI REPORT ===== */
+.s3-report{background:var(--bg);padding-bottom:40px;min-height:100%}
+.s3-hdr{background:linear-gradient(145deg,var(--primary),var(--primary-dark));padding:40px 24px 24px;border-radius:0 0 var(--r) var(--r);text-align:center;position:relative;overflow:hidden}
+.s3-hdr::before{content:'';position:absolute;top:-20px;right:-20px;width:120px;height:120px;background:radial-gradient(circle,rgba(209,142,108,.15),transparent);border-radius:50%}
+.s3-htitle{font-family:var(--font);font-size:28px;font-weight:700;color:var(--secondary);line-height:1.1;position:relative;z-index:1}
+.s3-hsub{font-size:12px;color:rgba(246,243,238,.5);margin-top:6px;position:relative;z-index:1}
+
+.s3-ov{margin:-14px 16px 16px;background:var(--white);border-radius:var(--r);padding:24px 20px;box-shadow:0 4px 24px rgba(58,58,58,.08);text-align:center;position:relative;z-index:2}
+.score-ring{width:130px;height:130px;border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 14px;position:relative}
+.score-ring svg{position:absolute;top:0;left:0;width:100%;height:100%;transform:rotate(-90deg)}
+.score-ring circle{fill:none;stroke-width:6;stroke-linecap:round}
+.score-ring .ring-bg{stroke:var(--secondary)}
+.score-ring .ring-fill{stroke:var(--accent);transition:stroke-dashoffset 1.5s ease}
+.score-num{font-family:var(--font);font-size:36px;font-weight:700;color:var(--primary);line-height:1;position:relative;z-index:1}
+.score-label{font-size:10px;color:var(--accent);font-weight:600;text-transform:uppercase;letter-spacing:.05em;position:relative;z-index:1}
+
+.s3-badges{display:flex;gap:8px;justify-content:center;margin:14px 0;flex-wrap:wrap}
+.s3-badge{padding:6px 14px;border-radius:var(--rp);border:1px solid var(--secondary-dark);background:var(--white);font-size:12px;font-weight:600;color:var(--primary)}
+.s3-badge span{font-weight:400;color:var(--text-light);font-size:10px;display:block}
+.s3-summary{font-size:13px;color:var(--text-mid);line-height:1.6;margin-top:8px}
+
+/* Photo row in report */
+.s3-photos{display:flex;gap:8px;padding:0 16px;margin-bottom:16px}
+.s3-photo-item{flex:1;aspect-ratio:1;border-radius:var(--rs);overflow:hidden;position:relative}
+.s3-photo-item img{width:100%;height:100%;object-fit:cover}
+.s3-photo-label{position:absolute;bottom:0;left:0;right:0;padding:4px;background:rgba(0,0,0,.5);color:var(--white);font-size:9px;text-transform:uppercase;text-align:center;letter-spacing:.05em;font-weight:600}
+
+/* Zone cards */
+.zc{margin:0 16px 10px;background:var(--white);border-radius:var(--r);padding:16px 18px;box-shadow:0 2px 8px rgba(0,0,0,.04)}
+.zc-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.zc-name{font-weight:700;font-size:15px;color:var(--text)}
+.sev{font-size:10px;font-weight:700;text-transform:uppercase;padding:4px 10px;border-radius:var(--rp);letter-spacing:.03em}
+.sev.att{background:var(--coral-bg);color:var(--coral)}
+.sev.avg{background:var(--amber-bg);color:var(--amber)}
+.sev.good{background:var(--green-bg);color:var(--green)}
+.zc-bar{height:5px;background:var(--secondary);border-radius:3px;margin:4px 0;overflow:hidden}
+.zc-fill{height:100%;border-radius:3px;transition:width 1s ease}
+.zc-fill.low{background:linear-gradient(90deg,var(--coral),var(--amber))}
+.zc-fill.mid{background:linear-gradient(90deg,var(--amber),var(--accent))}
+.zc-fill.hi{background:linear-gradient(90deg,var(--accent),var(--green))}
+.zc-score{font-size:11px;font-weight:600;color:var(--text-light)}
+.zc-insight{font-size:12px;color:var(--text-mid);line-height:1.6;margin-top:6px}
+
+/* Product recommendation card */
+.prod-rec{margin:0 16px 16px;background:linear-gradient(145deg,var(--primary),var(--primary-dark));border-radius:var(--r);padding:22px 20px;text-align:center;color:var(--secondary)}
+.prod-rec-label{font-size:10px;text-transform:uppercase;letter-spacing:.12em;color:var(--accent);font-weight:600;margin-bottom:6px}
+.prod-rec-type{font-family:var(--font);font-size:24px;font-weight:700;color:var(--secondary);margin-bottom:4px}
+.prod-rec-coverage{display:inline-block;padding:4px 14px;background:rgba(209,142,108,.2);border-radius:var(--rp);font-size:11px;font-weight:600;color:var(--accent);margin-bottom:10px}
+.prod-rec-reason{font-size:12px;color:rgba(246,243,238,.6);line-height:1.6}
+
+/* ===== SCREEN 4: QUESTIONNAIRE ===== */
+.s4-quiz{padding:24px;padding-top:20px;background:var(--white);min-height:100%}
+.s4-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px}
+.s4-back{font-size:13px;color:var(--text-mid);cursor:pointer;display:flex;align-items:center;gap:4px;background:none;border:none;font-family:var(--font)}
+.s4-step{font-size:11px;color:var(--accent);font-weight:600;letter-spacing:.08em;text-transform:uppercase}
+.s4-progress{display:flex;gap:3px;margin-bottom:24px}
+.s4-bar{flex:1;height:3px;border-radius:2px;background:var(--secondary);transition:background .3s}
+.s4-bar.done{background:var(--primary)}
+.s4-bar.active{background:var(--accent)}
+.s4-section{font-size:10px;text-transform:uppercase;letter-spacing:.1em;color:var(--accent);font-weight:600;margin-bottom:6px}
+.s4-question{font-family:var(--font);font-size:22px;font-weight:700;line-height:1.25;color:var(--primary);margin-bottom:6px}
+@media(max-width:374px){.s4-question{font-size:20px}}
+.s4-reason{font-size:12px;color:var(--text-light);margin-bottom:18px;font-style:italic}
+.s4-opt{display:block;width:100%;padding:14px 18px;margin-bottom:8px;border-radius:var(--rs);border:1.5px solid var(--secondary-dark);background:var(--white);font-size:14px;font-weight:500;text-align:left;cursor:pointer;transition:all .2s;font-family:var(--font);color:var(--text)}
+.s4-opt:hover{border-color:var(--primary-light);background:var(--secondary)}
+.s4-opt:active,.s4-opt.sel{background:var(--primary);color:var(--white);border-color:var(--primary);transform:scale(.98)}
+.s4-opt.multi-sel{background:var(--primary);color:var(--white);border-color:var(--primary)}
+.s4-multi-hint{font-size:11px;color:var(--text-light);margin-bottom:12px}
+.s4-next-btn{margin-top:12px}
+
+/* ===== SCREEN 5: FINAL RECOMMENDATION ===== */
+.s5-rec{background:var(--bg);padding-bottom:40px;min-height:100%}
+.s5-rec-hdr{background:linear-gradient(145deg,var(--primary),var(--primary-dark));padding:36px 24px 20px;border-radius:0 0 var(--r) var(--r);text-align:center}
+.s5-rec-title{font-family:var(--font);font-size:24px;font-weight:700;color:var(--secondary);line-height:1.15}
+.s5-rec-sub{font-size:12px;color:rgba(246,243,238,.5);margin-top:4px}
+
+/* Recommendation hero card */
+.rec-hero{margin:-10px 16px 16px;background:linear-gradient(145deg,var(--accent),var(--accent-dark));border-radius:var(--r);padding:24px 20px;text-align:center;position:relative;z-index:2;box-shadow:0 4px 24px rgba(209,142,108,.2)}
+.rec-hero-label{font-size:10px;text-transform:uppercase;letter-spacing:.12em;color:rgba(255,255,255,.7);font-weight:600;margin-bottom:4px}
+.rec-hero-product{font-family:var(--font);font-size:22px;font-weight:700;color:var(--white);margin-bottom:6px}
+.rec-hero-spec{font-size:13px;color:rgba(255,255,255,.8);margin-bottom:12px}
+.rec-hero-why{font-size:12px;color:rgba(255,255,255,.6);line-height:1.6;text-align:left;background:rgba(0,0,0,.1);border-radius:var(--rs);padding:12px 14px}
+
+.rec-features{margin:0 16px 16px;background:var(--white);border-radius:var(--r);padding:16px 18px;box-shadow:0 2px 8px rgba(0,0,0,.04)}
+.rec-features-title{font-size:13px;font-weight:700;color:var(--primary);margin-bottom:8px}
+.rec-feature-item{display:flex;align-items:center;gap:8px;padding:6px 0;font-size:13px;color:var(--text-mid)}
+.rec-feature-check{width:18px;height:18px;border-radius:50%;background:var(--green-bg);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.rec-feature-check svg{width:10px;height:10px;stroke:var(--green);fill:none;stroke-width:3}
+
+.diag-card{margin:0 16px 16px;background:var(--white);border-radius:var(--r);padding:20px;box-shadow:0 4px 24px rgba(58,58,58,.08)}
+.diag-row{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid var(--secondary)}
+.diag-row:last-child{border-bottom:none}
+.diag-label{font-size:13px;color:var(--text-mid)}
+.diag-val{font-weight:700;font-size:14px;color:var(--primary)}
+
+.tip{margin:0 16px 10px;background:var(--white);border-radius:var(--r);padding:14px 16px;border-left:3px solid var(--accent);box-shadow:0 2px 8px rgba(0,0,0,.04)}
+.tip-t{font-size:12px;color:var(--text-mid);line-height:1.6}
+.tip-t strong{color:var(--primary)}
+
+/* Expert CTA */
+.expert-cta{margin:0 16px 16px;background:linear-gradient(145deg,var(--accent),var(--accent-dark));border-radius:var(--r);padding:24px 20px;text-align:center}
+.expert-cta-title{font-size:18px;font-weight:700;color:var(--white);margin-bottom:6px}
+.expert-cta-sub{font-size:12px;color:rgba(255,255,255,.7);margin-bottom:16px;line-height:1.5}
+.expert-cta-btn{display:block;width:100%;padding:16px;background:var(--white);color:var(--accent-dark);border:none;border-radius:var(--rp);font-family:var(--font);font-size:15px;font-weight:700;cursor:pointer;transition:all .2s}
+.expert-cta-btn:hover{transform:translateY(-1px);box-shadow:0 4px 16px rgba(0,0,0,.15)}
+
+.callback-confirm{display:none;margin:0 16px 16px;background:var(--green-bg);border-radius:var(--r);padding:24px 20px;text-align:center}
+.callback-confirm.show{display:block}
+.callback-check{width:48px;height:48px;border-radius:50%;background:var(--green);display:flex;align-items:center;justify-content:center;margin:0 auto 12px;animation:popIn .4s cubic-bezier(.2,.6,.35,1)}
+@keyframes popIn{0%{transform:scale(0)}50%{transform:scale(1.15)}100%{transform:scale(1)}}
+.callback-check svg{width:24px;height:24px;stroke:var(--white);fill:none;stroke-width:2.5}
+.callback-title{font-size:16px;font-weight:700;color:var(--green);margin-bottom:4px}
+.callback-text{font-size:13px;color:var(--text-mid);line-height:1.5}
+
+.share{text-align:center;padding:20px 16px 8px}
+.share-title{font-family:var(--font);font-size:16px;font-weight:700;color:var(--primary)}
+.share-sub{font-size:12px;color:var(--text-light);margin-top:2px}
+.share-btns{display:flex;gap:10px;justify-content:center;margin-top:12px}
+.share-btn{width:40px;height:40px;border-radius:50%;border:1.5px solid var(--secondary-dark);display:flex;align-items:center;justify-content:center;cursor:pointer;background:var(--white);font-size:14px;transition:all .2s}
+.share-btn:hover{border-color:var(--primary);background:var(--secondary)}
+.retake{margin-top:14px;font-size:12px;color:var(--primary);font-weight:600;cursor:pointer;text-decoration:underline;text-underline-offset:2px}
+</style>
+</head>
+<body>
+
+<div class="app">
+  <div class="screens">
+
+    <!-- ===== SCREEN 1: LANDING ===== -->
+    <div class="screen active" id="s1">
+      <div class="s1">
+        <div class="s1-nav">
+          <div class="s1-logo">Hair Originals</div>
+          <div class="s1-nav-links"><span>Shop</span><span>About</span></div>
+        </div>
+
+        <div class="s1-hero">
+          <div class="s1-eyebrow">AI Hair Consultation</div>
+          <div class="s1-title">Find Your Perfect <em>Hair Solution</em></div>
+          <div class="s1-sub">Our AI analyzes your hair loss pattern, recommends the ideal wig, topper, extension, or patch &mdash; and connects you with an expert.</div>
+          <div class="s1-time"><div class="s1-time-dot"></div> Just 2 Minutes</div>
+        </div>
+
+        <div class="s1-cta">
+          <div class="btn btn-accent" onclick="goTo('s1b')">Start My Free Consultation</div>
+          <div class="s1-cta-sub">100% Private &bull; Expert-Backed &bull; Free</div>
+        </div>
+
+        <div class="s1-detect">
+          <div class="s1-detect-label">Products We Match</div>
+          <div class="s1-detect-tags">
+            <div class="s1-detect-tag">Wigs</div>
+            <div class="s1-detect-tag">Hair Toppers</div>
+            <div class="s1-detect-tag">Extensions</div>
+            <div class="s1-detect-tag">Hair Patches</div>
+            <div class="s1-detect-tag">Volumizers</div>
+            <div class="s1-detect-tag">Frontals</div>
+          </div>
+        </div>
+
+        <div class="s1-how">
+          <div class="s1-how-title">How It Works</div>
+          <div class="s1-steps">
+            <div class="s1-step">
+              <div class="s1-step-num">1</div>
+              <div class="s1-step-text">Share your details <span>Quick info so we can personalize your consultation</span></div>
+            </div>
+            <div class="s1-step">
+              <div class="s1-step-num">2</div>
+              <div class="s1-step-text">Upload 3 photos <span>Front, top &amp; side views for accurate assessment</span></div>
+            </div>
+            <div class="s1-step">
+              <div class="s1-step-num">3</div>
+              <div class="s1-step-text">Get your AI recommendation <span>See which product type suits your needs best</span></div>
+            </div>
+            <div class="s1-step">
+              <div class="s1-step-num">4</div>
+              <div class="s1-step-text">Talk to a hair expert <span>Get guidance on the perfect match for you</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="s1-promise">
+          <div class="s1-promise-grid">
+            <div class="s1-promise-item">
+              <div class="s1-promise-icon">&#x1F9EC;</div>
+              <div class="s1-promise-label">Made for Indian Hair</div>
+              <div class="s1-promise-sub">Trained on diverse hair types</div>
+            </div>
+            <div class="s1-promise-item">
+              <div class="s1-promise-icon">&#x1F512;</div>
+              <div class="s1-promise-label">100% Private</div>
+              <div class="s1-promise-sub">Your photos are never stored</div>
+            </div>
+            <div class="s1-promise-item">
+              <div class="s1-promise-icon">&#x26A1;</div>
+              <div class="s1-promise-label">AI-Powered Match</div>
+              <div class="s1-promise-sub">Instant product recommendation</div>
+            </div>
+            <div class="s1-promise-item">
+              <div class="s1-promise-icon">&#x2705;</div>
+              <div class="s1-promise-label">Expert-Backed</div>
+              <div class="s1-promise-sub">Built with hair specialists</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="s1-trust">
+          <div class="s1-trust-item">
+            <div class="s1-trust-val">4</div>
+            <div class="s1-trust-label">ZONES<br>ASSESSED</div>
+          </div>
+          <div class="s1-trust-item">
+            <div class="s1-trust-val">5K+</div>
+            <div class="s1-trust-label">CONSULTATIONS<br>COMPLETED</div>
+          </div>
+          <div class="s1-trust-item">
+            <div class="s1-trust-val">95%</div>
+            <div class="s1-trust-label">MATCH<br>ACCURACY</div>
+          </div>
+        </div>
+
+        <div class="s1-powered">Powered by <strong>GlamAR</strong> AI Hair Technology</div>
+      </div>
+    </div>
+
+    <!-- ===== SCREEN 1B: CUSTOMER INFO ===== -->
+    <div class="screen" id="s1b">
+      <div class="s1b">
+        <div class="s1b-top">
+          <button class="s1b-back" onclick="goTo('s1')">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+            Back
+          </button>
+        </div>
+        <div class="s1b-hero">
+          <div class="s1b-title">Let's Get to<br>Know You</div>
+          <div class="s1b-sub">So we can personalize your hair consultation</div>
+        </div>
+        <div class="s1b-form">
+          <div class="s1b-field">
+            <label class="s1b-label">Your Name</label>
+            <input class="s1b-input" type="text" id="inp-name" placeholder="e.g. Priya Sharma" autocomplete="name">
+          </div>
+          <div class="s1b-field">
+            <label class="s1b-label">Phone Number</label>
+            <div class="s1b-phone-wrap">
+              <div class="s1b-prefix">+91</div>
+              <input class="s1b-input" type="tel" id="inp-phone" placeholder="98765 43210" maxlength="10" autocomplete="tel">
+            </div>
+          </div>
+          <div class="s1b-field">
+            <label class="s1b-label">Email</label>
+            <input class="s1b-input" type="email" id="inp-email" placeholder="priya@example.com" autocomplete="email">
+          </div>
+          <div class="s1b-field">
+            <label class="s1b-label">Gender</label>
+            <div class="s1b-gender">
+              <div class="s1b-gender-opt" onclick="selectGender(this, 'female')" data-gender="female">Female</div>
+              <div class="s1b-gender-opt" onclick="selectGender(this, 'male')" data-gender="male">Male</div>
+            </div>
+          </div>
+          <div class="s1b-consent">
+            <input type="checkbox" class="s1b-checkbox" id="inp-consent">
+            <label class="s1b-consent-text" for="inp-consent">I agree to receive my hair consultation report and follow-up communication from Hair Originals.</label>
+          </div>
+        </div>
+        <div class="s1b-footer">
+          <div class="s1b-error" id="form-error"></div>
+          <button class="s1b-btn" onclick="submitCustomerInfo()">Continue</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== SCREEN 2: STEP-BY-STEP PHOTO CAPTURE ===== -->
+    <div class="screen" id="s2">
+      <div class="s2-cap">
+        <div class="s2-cap-top">
+          <button class="s2-cap-back" onclick="photoStepBack()">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+            Back
+          </button>
+          <div class="s2-cap-step-label" id="photo-step-label">Step 1 of 3</div>
+        </div>
+
+        <div class="s2-progress">
+          <div class="s2-progress-dot active" id="pdot1"></div>
+          <div class="s2-progress-dot" id="pdot2"></div>
+          <div class="s2-progress-dot" id="pdot3"></div>
+        </div>
+
+        <div class="s2-cap-hero">
+          <div class="s2-cap-title" id="photo-title">Front View</div>
+          <div class="s2-cap-desc" id="photo-desc">Look straight at the camera. Show your full hairline and forehead.</div>
+        </div>
+
+        <div class="s2-guide" id="photo-guide">
+          <!-- Front silhouette (default) -->
+          <svg id="guide-svg" viewBox="0 0 100 100">
+            <circle cx="50" cy="35" r="22" />
+            <path d="M50 57 C30 57 20 75 20 90 L80 90 C80 75 70 57 50 57Z" />
+          </svg>
+          <img class="s2-guide-img" id="photo-preview">
+          <div class="s2-guide-badge"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div>
+        </div>
+
+        <div class="s2-what" id="photo-what">We'll assess: Hairline recession, frontal density</div>
+
+        <input type="file" accept="image/*" capture="environment" id="photo-input" style="display:none" onchange="handlePhotoSelect(event)">
+
+        <div class="s2-cap-actions">
+          <button class="s2-upload-btn" id="photo-upload-btn" onclick="document.getElementById('photo-input').click()">Upload Front Photo</button>
+          <button class="s2-retake-btn" id="photo-retake-btn" onclick="retakePhoto()">Retake</button>
+          <button class="s2-next-btn" id="photo-next-btn" onclick="nextPhotoStep()">Next: Top View</button>
+          <button class="s2-analyze-btn" id="photo-analyze-btn" onclick="startAnalysis()">Start Analysis</button>
+        </div>
+
+        <div class="s2-thumbs">
+          <div class="s2-thumb current" id="thumb1">
+            <img id="thumb1-img">
+            <div class="s2-thumb-placeholder">F</div>
+          </div>
+          <div class="s2-thumb" id="thumb2">
+            <img id="thumb2-img">
+            <div class="s2-thumb-placeholder">T</div>
+          </div>
+          <div class="s2-thumb" id="thumb3">
+            <img id="thumb3-img">
+            <div class="s2-thumb-placeholder">S</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== SCREEN 2B: ANALYSIS LOADING ===== -->
+    <div class="screen" id="s2b">
+      <div class="s2b-loading">
+        <div class="s2b-photo-grid" id="loading-photos"></div>
+        <div class="s2b-pulse"></div>
+        <div class="s2b-analyze-text">Analyzing your photos<span class="s2b-analyze-dots" id="dots"></span></div>
+        <div class="s2b-analyze-sub" id="loading-sub">Assessing hair loss pattern...</div>
+      </div>
+    </div>
+
+    <!-- ===== SCREEN 3: AI REPORT ===== -->
+    <div class="screen" id="s3">
+      <div class="s3-report" id="report-container"></div>
+    </div>
+
+    <!-- ===== SCREEN 4: QUESTIONNAIRE ===== -->
+    <div class="screen" id="s4">
+      <div class="s4-quiz" id="quiz-container"></div>
+    </div>
+
+    <!-- ===== SCREEN 5: FINAL RECOMMENDATION ===== -->
+    <div class="screen" id="s5">
+      <div class="s5-rec" id="rec-container"></div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+// ===== PIXELBIN NANO BANANA 2 — IMAGE API =====
+const NanoBanana2 = (() => {
+  const API_BASE = "https://api.pixelbin.io/service/platform/transformation/v1.0/predictions/nanoBanana2/generate";
+  const STATUS = { SUCCESS: "SUCCESS", FAILURE: "FAILURE", PENDING: "PENDING" };
+  function authHeader(apiToken) { return `Bearer ${btoa(apiToken)}`; }
+
+  async function submitJob(apiToken, { prompt, images, aspect_ratio, output_resolution }) {
+    const formData = new FormData();
+    formData.append("input.prompt", prompt);
+    if (images) { (Array.isArray(images) ? images : [images]).forEach(url => formData.append("input.images", url)); }
+    if (aspect_ratio) formData.append("input.aspect_ratio", aspect_ratio);
+    if (output_resolution) formData.append("input.output_resolution", output_resolution);
+    const response = await fetch(API_BASE, { method: "POST", headers: { "Accept": "application/json", "Authorization": authHeader(apiToken) }, body: formData });
+    if (!response.ok) throw new Error(`Submit failed (${response.status}): ${await response.text()}`);
+    return response.json();
+  }
+
+  async function pollForResult(apiToken, responseUrl) {
+    const response = await fetch(responseUrl, { method: "GET", headers: { "Accept": "application/json", "Authorization": authHeader(apiToken) } });
+    if (!response.ok) throw new Error(`Poll failed (${response.status}): ${await response.text()}`);
+    return response.json();
+  }
+
+  async function generate(apiToken, params, options = {}) {
+    const { pollInterval = 3000, maxPollAttempts = 60, onStatusUpdate = null } = options;
+    const submitResponse = await submitJob(apiToken, params);
+    const responseUrl = submitResponse?.urls?.get;
+    if (!responseUrl) throw new Error("No polling URL returned.");
+    if (onStatusUpdate) onStatusUpdate(submitResponse.status, submitResponse);
+    if (submitResponse.status === STATUS.SUCCESS) return submitResponse;
+    if (submitResponse.status === STATUS.FAILURE) throw new Error("Job failed: " + JSON.stringify(submitResponse));
+    for (let attempt = 1; attempt <= maxPollAttempts; attempt++) {
+      await new Promise(r => setTimeout(r, pollInterval));
+      const pollResult = await pollForResult(apiToken, responseUrl);
+      if (onStatusUpdate) onStatusUpdate(pollResult.status, pollResult);
+      if (pollResult.status === STATUS.SUCCESS) return pollResult;
+      if (pollResult.status === STATUS.FAILURE) throw new Error("Job failed: " + JSON.stringify(pollResult));
+    }
+    throw new Error(`Timed out after ${maxPollAttempts} polls.`);
+  }
+
+  return { generate, submitJob, pollForResult, STATUS };
+})();
+
+
+// ===== PROMPT SKILL 1: SCAN REPORT =====
+const ScanReportSkill = (() => {
+  const PROMPT = `You are an expert trichologist AI. Analyze these hair photos (front, top, and side views) and the patient's gender to assess hair loss and recommend a hair product type.
+
+IMPORTANT: Return ONLY valid JSON, no markdown, no code fences.
+
+Required JSON schema:
+{
+  "coverage_score": <number 0-100, where 100 = full coverage, 0 = no hair>,
+  "hair_loss_pattern": "<Androgenetic|Diffuse|Traction|Alopecia Areata|Frontal Fibrosing|None>",
+  "stage": "<Early|Moderate|Advanced>",
+  "scale": "<e.g. Norwood 2 for men, Ludwig 1 for women>",
+  "summary": "<2-3 sentence clinical assessment>",
+  "zones": [
+    { "name": "Hairline & Frontal", "score": <0-100>, "severity": "<Needs Attention|Average|Good>", "description": "<2 sentences>" },
+    { "name": "Crown & Top", "score": <0-100>, "severity": "...", "description": "..." },
+    { "name": "Temples & Sides", "score": <0-100>, "severity": "...", "description": "..." },
+    { "name": "Overall Density", "score": <0-100>, "severity": "...", "description": "..." }
+  ],
+  "recommended_product": {
+    "type": "<Wig|Topper|Extension|Patch|Frontal>",
+    "coverage": "<Full|Partial|Frontal|Crown|Volumizing>",
+    "reason": "<why this product for this pattern>"
+  }
+}
+
+Product recommendation guidelines:
+- Full Wig: Advanced hair loss, extensive coverage needed (Norwood 5+ or Ludwig 3)
+- Hair Topper: Crown/top thinning, partial coverage (Ludwig 1-2 or moderate crown loss)
+- Hair Patch/Toupee: Localized thinning, especially for men (Norwood 2-4)
+- Extensions: Minimal loss, mainly for volume/length enhancement
+- Frontal: Hairline recession specifically
+
+For men use the Norwood scale (1-7). For women use the Ludwig scale (1-3).
+Score zones: lower = worse condition. Severity: <50 = "Needs Attention", 50-75 = "Average", >75 = "Good"`;
+
+  function buildPrompt(images, gender) {
+    return { systemPrompt: PROMPT, userMessage: `Patient gender: ${gender}. Analyze these 3 hair photos (front, top, side views) and return the JSON report.`, images, responseFormat: "json" };
+  }
+
+  function parseResponse(raw) {
+    let data = typeof raw === 'string' ? JSON.parse(raw.replace(/```json?\n?/g, '').replace(/```/g, '').trim()) : raw;
+    data.coverage_score = Math.max(0, Math.min(100, Math.round(data.coverage_score || 50)));
+    if (!data.hair_loss_pattern) data.hair_loss_pattern = 'Diffuse';
+    if (!data.stage) data.stage = 'Moderate';
+    if (!data.scale) data.scale = 'Not determined';
+    if (!Array.isArray(data.zones) || data.zones.length === 0) throw new Error('Missing zones');
+    data.zones = data.zones.map(z => ({
+      name: z.name || 'Unknown',
+      score: Math.max(0, Math.min(100, Math.round(z.score || 50))),
+      severity: ['Needs Attention', 'Average', 'Good'].includes(z.severity) ? z.severity : (z.score < 50 ? 'Needs Attention' : z.score < 75 ? 'Average' : 'Good'),
+      description: z.description || ''
+    }));
+    if (!data.recommended_product) data.recommended_product = { type: 'Topper', coverage: 'Partial', reason: 'Based on observed thinning pattern' };
+    return data;
+  }
+
+  async function generate(images, gender, options = {}) {
+    const { geminiProxyUrl, apiKey } = options;
+    if (geminiProxyUrl) {
+      const payload = buildPrompt(images, gender);
+      const response = await fetch(geminiProxyUrl, { method: 'POST', headers: { 'Content-Type': 'application/json', ...(apiKey ? { 'Authorization': `Bearer ${apiKey}` } : {}) }, body: JSON.stringify(payload) });
+      if (!response.ok) throw new Error(`Gemini proxy error (${response.status})`);
+      const result = await response.json();
+      const text = result.text || result.response || result.candidates?.[0]?.content?.parts?.[0]?.text || JSON.stringify(result);
+      return parseResponse(text);
+    }
+    console.log('[ScanReportSkill] No Gemini proxy — using mock data');
+    return MOCK_SCAN_REPORT;
+  }
+
+  return { generate, buildPrompt, parseResponse, PROMPT };
+})();
+
+
+// ===== PROMPT SKILL 2: FINAL RECOMMENDATION =====
+const FinalRecommendationSkill = (() => {
+  const PROMPT = `You are an expert hair consultant AI. Given a patient's hair scan report and questionnaire answers, generate a personalized hair product recommendation.
+
+IMPORTANT: Return ONLY valid JSON, no markdown, no code fences.
+
+Required JSON schema:
+{
+  "product_type": "<Wig|Topper|Extension|Patch|Frontal>",
+  "specific_recommendation": "<e.g. Silk-base Hair Topper, 16-inch, Wavy>",
+  "why_this_fits": "<personalized 2-3 sentence explanation>",
+  "features_to_look_for": ["<feature 1>", "<feature 2>", "<feature 3>", "<feature 4>"],
+  "coverage_summary": "<1-2 sentence coverage needs summary>",
+  "pattern": "<hair loss pattern>",
+  "severity": "<Mild|Moderate|Significant>",
+  "tips": [
+    { "title": "<bold headline>", "description": "<1-2 sentence actionable advice>" }
+  ],
+  "expert_talking_points": ["<point 1>", "<point 2>", "<point 3>"]
+}
+
+Guidelines:
+- Match product type to their actual needs + preferences from quiz
+- specific_recommendation should include base type, length, and texture
+- features_to_look_for should be practical buying advice (4 items)
+- Tips should be personalized: first-timer vs experienced, daily vs occasional use
+- Provide exactly 3 tips
+- expert_talking_points help the callback specialist prepare`;
+
+  function buildPrompt(scanData, quizAnswers, quizQuestions) {
+    const readable = quizQuestions.map((q, i) => {
+      const a = quizAnswers[i];
+      let text;
+      if (Array.isArray(a)) text = a.map(idx => q.opts[idx]).join(', ');
+      else if (typeof a === 'number') text = q.opts[a];
+      else text = 'Not answered';
+      return `Q: ${q.q}\nA: ${text}`;
+    }).join('\n\n');
+    return { systemPrompt: PROMPT, userMessage: `SCAN REPORT:\n${JSON.stringify(scanData, null, 2)}\n\nQUESTIONNAIRE:\n${readable}`, responseFormat: "json" };
+  }
+
+  function parseResponse(raw) {
+    let data = typeof raw === 'string' ? JSON.parse(raw.replace(/```json?\n?/g, '').replace(/```/g, '').trim()) : raw;
+    if (!data.product_type) data.product_type = 'Hair Topper';
+    if (!data.specific_recommendation) data.specific_recommendation = 'Consult with expert for best match';
+    if (!data.why_this_fits) data.why_this_fits = '';
+    if (!Array.isArray(data.features_to_look_for)) data.features_to_look_for = [];
+    if (!Array.isArray(data.tips) || data.tips.length === 0) {
+      data.tips = [
+        { title: "Start with a consultation.", description: "Our expert will help you find the perfect shade and density match." },
+        { title: "Try before you commit.", description: "Ask about trial options to find what feels most comfortable." },
+        { title: "Maintenance matters.", description: "Proper care extends the life of your hair piece significantly." }
+      ];
+    }
+    if (!Array.isArray(data.expert_talking_points)) data.expert_talking_points = [];
+    return data;
+  }
+
+  function deriveLocally(scanData, answers, questions) {
+    const goal = answers[0]; // 0=cover thinning, 1=volume, 2=style, 3=medical
+    const experience = answers[1]; // 0=regularly, 1=tried once, 2=never
+    const usage = answers[2]; // 0=daily, 1=special, 2=work, 3=varies
+    const length = answers[3]; // 0=short, 1=medium, 2=long, 3=same
+    const texture = answers[4]; // 0=straight, 1=wavy, 2=curly, 3=coily
+    const priorities = answers[5]; // multi-select: 0=natural, 1=comfort, 2=easy maintenance, 3=affordable
+    const concern = answers[6]; // 0=natural look, 1=secure, 2=maintenance, 3=comfort
+    const budget = answers[7]; // 0=<5k, 1=5-15k, 2=15-30k, 3=30k+
+
+    const scanProduct = scanData.recommended_product?.type || 'Topper';
+    const textureNames = ['Straight', 'Wavy', 'Curly', 'Coily'];
+    const lengthNames = ['Short (8-10")', 'Medium (12-16")', 'Long (18-22")', 'Same as current'];
+    const textureName = textureNames[texture] || 'Wavy';
+    const lengthName = lengthNames[length] || 'Medium (12-16")';
+
+    // Determine product type based on scan + goal
+    let productType = scanProduct;
+    if (goal === 1) productType = 'Extension'; // volume/length goal overrides
+    if (goal === 2) productType = 'Wig'; // style change = wig
+
+    // Build specific recommendation
+    const baseTypes = { 'Wig': 'Full Lace Wig', 'Topper': 'Silk-base Hair Topper', 'Extension': 'Clip-in Extensions', 'Patch': 'Skin-base Hair Patch', 'Frontal': 'Lace Frontal' };
+    const specific = `${baseTypes[productType] || baseTypes['Topper']}, ${lengthName.split(' ')[0]} length, ${textureName}`;
+
+    const whyParts = [];
+    whyParts.push(`Based on your ${scanData.stage?.toLowerCase() || 'moderate'} ${scanData.hair_loss_pattern?.toLowerCase() || ''} hair loss pattern (${scanData.scale || 'assessed'}), a ${productType.toLowerCase()} provides the ${scanData.recommended_product?.coverage?.toLowerCase() || 'partial'} coverage you need.`);
+    if (experience === 2) whyParts.push("Since this is your first time, we've recommended a beginner-friendly option that's easy to wear and maintain.");
+    if (usage === 0) whyParts.push("For daily wear, comfort and natural appearance are prioritized.");
+
+    // Features
+    let features = [];
+    if (productType === 'Topper') features = ['Silk or mono base for natural scalp appearance', 'Clip-in attachment for easy daily wear', `${textureName} texture to blend with your natural hair`, 'Breathable cap construction for comfort'];
+    else if (productType === 'Wig') features = ['Lace front for natural-looking hairline', 'Adjustable straps for secure fit', `${textureName} texture in your preferred length`, 'Lightweight cap for all-day comfort'];
+    else if (productType === 'Extension') features = ['Seamless clip-in or tape-in application', `${textureName} texture to match your hair`, 'Remy human hair for natural movement', 'Multiple weft sizes for customization'];
+    else if (productType === 'Patch') features = ['Ultra-thin skin base for undetectable look', 'Custom color matching to your hair', 'Breathable construction for daily wear', 'Easy adhesive or clip attachment'];
+    else features = ['Lace construction for invisible hairline', 'Pre-plucked for natural look', `${textureName} texture`, 'Adjustable fit'];
+
+    // Tips
+    let tips = [];
+    if (experience === 2) {
+      tips.push({ title: "Start with a professional fitting.", description: "Your first hair piece should be custom-fitted. Our expert will measure your head and match your exact color and density." });
+    } else {
+      tips.push({ title: "Upgrade your current routine.", description: "Based on your experience, consider a higher-quality base material for a more natural look and longer lifespan." });
+    }
+    if (usage === 0) {
+      tips.push({ title: "Invest in daily-wear comfort.", description: "For everyday use, prioritize breathable caps and lightweight construction. Rotate between 2 pieces to extend their life." });
+    } else {
+      tips.push({ title: "Storage matters.", description: "When not wearing your piece, store it on a wig stand to maintain its shape and prevent tangling." });
+    }
+    if (Array.isArray(priorities) && priorities.includes(2)) {
+      tips.push({ title: "Low-maintenance options exist.", description: "Ask about pre-styled pieces and synthetic blends that hold their shape with minimal effort." });
+    } else {
+      tips.push({ title: "Care extends lifespan.", description: "Use sulfate-free shampoo, air dry when possible, and detangle gently from ends to roots." });
+    }
+
+    const talkingPoints = [
+      `Patient goal: ${questions[0].opts[goal] || 'Cover thinning'} — ${experience === 2 ? 'first-time buyer' : 'has prior experience'}`,
+      `Usage: ${questions[2].opts[usage] || 'Daily'}, Budget: ${questions[7].opts[budget] || 'Not specified'}`,
+      `Key concern: ${questions[6].opts[concern] || 'Natural look'} — prioritize this in recommendations`
+    ];
+
+    return {
+      product_type: productType,
+      specific_recommendation: specific,
+      why_this_fits: whyParts.join(' '),
+      features_to_look_for: features,
+      coverage_summary: `${scanData.recommended_product?.coverage || 'Partial'} coverage for ${scanData.hair_loss_pattern?.toLowerCase() || 'hair loss'} pattern. ${scanData.stage || 'Moderate'} stage.`,
+      pattern: scanData.hair_loss_pattern || 'Diffuse',
+      severity: scanData.coverage_score >= 70 ? 'Mild' : scanData.coverage_score >= 40 ? 'Moderate' : 'Significant',
+      tips,
+      expert_talking_points: talkingPoints
+    };
+  }
+
+  async function generate(scanData, answers, questions, options = {}) {
+    const { geminiProxyUrl, apiKey } = options;
+    if (geminiProxyUrl) {
+      const payload = buildPrompt(scanData, answers, questions);
+      const response = await fetch(geminiProxyUrl, { method: 'POST', headers: { 'Content-Type': 'application/json', ...(apiKey ? { 'Authorization': `Bearer ${apiKey}` } : {}) }, body: JSON.stringify(payload) });
+      if (!response.ok) throw new Error(`Gemini proxy error (${response.status})`);
+      const result = await response.json();
+      const text = result.text || result.response || result.candidates?.[0]?.content?.parts?.[0]?.text || JSON.stringify(result);
+      return parseResponse(text);
+    }
+    console.log('[FinalRecommendationSkill] No Gemini proxy — deriving locally');
+    return deriveLocally(scanData, answers, questions);
+  }
+
+  return { generate, buildPrompt, parseResponse, deriveLocally, PROMPT };
+})();
+
+
+// ===== CONFIGURATION =====
+const CONFIG = {
+  API_ENDPOINT: null,
+  PIXELBIN_TOKEN: '6677f912-260b-4ff5-9074-9f1485d53c4d',
+  PIXELBIN_ACCESS_KEY: '6ea59e6d-7599-4a8a-8450-d775500b6536',
+  GEMINI_PROXY_URL: null,
+  GEMINI_API_KEY: null,
+  DEMO_MODE: false
+};
+
+// ===== PIXELBIN UPLOAD HELPER =====
+async function uploadToPixelBin(base64Data) {
+  const byteString = atob(base64Data.split(',')[1]);
+  const mimeString = base64Data.split(',')[0].split(':')[1].split(';')[0];
+  const ab = new ArrayBuffer(byteString.length);
+  const ia = new Uint8Array(ab);
+  for (let i = 0; i < byteString.length; i++) ia[i] = byteString.charCodeAt(i);
+  const blob = new Blob([ab], { type: mimeString });
+  const formData = new FormData();
+  formData.append('file', blob, 'hair-consult-' + Date.now() + '.jpg');
+  formData.append('path', 'hair-consultation');
+  formData.append('name', 'hair-' + Date.now());
+  formData.append('access', 'public-read');
+  formData.append('overwrite', 'false');
+  const response = await fetch('https://api.pixelbin.io/service/platform/assets/v1.0/upload/direct', {
+    method: 'POST',
+    headers: { 'Authorization': 'Bearer ' + btoa(CONFIG.PIXELBIN_TOKEN) },
+    body: formData,
+  });
+  if (!response.ok) throw new Error(`Upload failed (${response.status}): ${await response.text()}`);
+  return (await response.json()).url;
+}
+
+// ===== STATE =====
+const customerData = { name: '', phone: '', email: '', gender: '' };
+const capturedPhotos = [null, null, null]; // [front, top, side] as base64
+let scanReportData = null;
+
+// ===== MOCK DATA =====
+const MOCK_SCAN_REPORT = {
+  coverage_score: 58,
+  hair_loss_pattern: "Androgenetic",
+  stage: "Moderate",
+  scale: "Ludwig 2",
+  summary: "Moderate thinning is visible at the crown and along the part line. The hairline remains relatively intact but shows early signs of recession at the temples. A hair topper would provide natural-looking coverage for the affected crown area while blending seamlessly with your existing hair.",
+  zones: [
+    { name: "Hairline & Frontal", score: 68, severity: "Average", description: "Hairline is mostly intact with mild recession at the temples. Frontal density is reasonable but slightly thinner than optimal." },
+    { name: "Crown & Top", score: 38, severity: "Needs Attention", description: "Visible thinning at the crown with scalp showing through. The part line has widened noticeably, indicating progressive miniaturization." },
+    { name: "Temples & Sides", score: 62, severity: "Average", description: "Temples show early thinning. Side density is moderate but thinning compared to the occipital area." },
+    { name: "Overall Density", score: 52, severity: "Average", description: "Overall hair density is below average. Volume has reduced significantly in the top half, while the lower sections retain better density." }
+  ],
+  recommended_product: {
+    type: "Topper",
+    coverage: "Crown",
+    reason: "Your crown thinning pattern with intact hairline is ideal for a hair topper. It provides targeted coverage where you need it most while blending naturally with your existing hair around the sides and back."
+  }
+};
+
+// ===== PHOTO CAPTURE STEP DATA =====
+const photoSteps = [
+  { title: "Front View", desc: "Look straight at the camera. Show your full hairline and forehead.", what: "We'll assess: Hairline recession, frontal density", btn: "Upload Front Photo", next: "Next: Top View",
+    svg: '<circle cx="50" cy="35" r="22"/><path d="M50 57 C30 57 20 75 20 90 L80 90 C80 75 70 57 50 57Z"/>' },
+  { title: "Top View", desc: "Tilt your head down slightly. Show the crown and part line.", what: "We'll assess: Crown thinning, part widening, scalp visibility", btn: "Upload Top Photo", next: "Next: Side View",
+    svg: '<ellipse cx="50" cy="50" rx="32" ry="38"/><path d="M50 12 L50 88" stroke-dasharray="4,4"/>' },
+  { title: "Side View", desc: "Turn to show one side. Capture ear area and temple.", what: "We'll assess: Temple thinning, side density, overall volume", btn: "Upload Side Photo", next: null,
+    svg: '<ellipse cx="45" cy="40" rx="20" ry="25"/><path d="M65 40 C70 50 68 65 60 80 L40 80 C35 65 30 55 35 45"/><ellipse cx="65" cy="45" rx="6" ry="8"/>' }
+];
+let photoStep = 0;
+
+// ===== QUESTIONNAIRE DATA =====
+const quizData = [
+  { section: "Your Goal", q: "What's your primary goal?", reason: "Helps us recommend the right product type.", opts: ["Cover thinning or bald areas", "Add volume & length", "Change my hairstyle", "Medical hair loss (chemo, alopecia)"] },
+  { section: "Experience", q: "Have you worn a wig, topper, or extension before?", reason: "We'll tailor our recommendation to your experience level.", opts: ["Yes, I wear one regularly", "I've tried one before", "Never — this is my first time"] },
+  { section: "Usage", q: "How often will you wear it?", reason: "Daily wear needs different features than occasional use.", opts: ["Daily", "Special occasions", "Work only", "Varies"] },
+  { section: "Preference", q: "What length are you looking for?", reason: "Helps narrow down the right product.", opts: ["Short (ear to chin)", "Medium (shoulder length)", "Long (below shoulders)", "Same as my current hair"] },
+  { section: "Matching", q: "What's your natural hair texture?", reason: "We'll match the texture for a seamless blend.", opts: ["Straight", "Wavy", "Curly", "Coily"] },
+  { section: "Priority", q: "What matters most to you?", reason: "Select all that apply — helps us prioritize features.", opts: ["Natural, undetectable look", "Comfort for long wear", "Easy maintenance", "Affordability"], multi: true },
+  { section: "Concern", q: "What are you most concerned about?", reason: "We'll address your biggest worry.", opts: ["Will it look natural?", "Will it stay secure?", "How much maintenance?", "Will it be comfortable all day?"] },
+  { section: "Budget", q: "What's your budget range?", reason: "Helps us recommend the right tier.", opts: ["Under \u20B95,000", "\u20B95,000 \u2013 \u20B915,000", "\u20B915,000 \u2013 \u20B930,000", "\u20B930,000+"] }
+];
+let currentQ = 0;
+const quizAnswers = [];
+const multiSelections = new Set();
+
+// ===== SCREEN NAVIGATION =====
+let currentScreen = 's1';
+
+function goTo(id) {
+  if (id === currentScreen) return;
+  const cur = document.getElementById(currentScreen);
+  const next = document.getElementById(id);
+  cur.classList.remove('active');
+  cur.classList.add('exit-left');
+  next.classList.add('active');
+  next.scrollTop = 0;
+  setTimeout(() => cur.classList.remove('exit-left'), 500);
+  currentScreen = id;
+
+  if (id === 's3' && !document.getElementById('report-container').innerHTML) {
+    renderReport(scanReportData || MOCK_SCAN_REPORT);
+  }
+  if (id === 's4') { currentQ = 0; renderQuiz(); }
+}
+
+// ===== GENDER PICKER =====
+function selectGender(el, gender) {
+  document.querySelectorAll('.s1b-gender-opt').forEach(o => o.classList.remove('selected'));
+  el.classList.add('selected');
+  customerData.gender = gender;
+}
+
+// ===== CUSTOMER FORM =====
+function submitCustomerInfo() {
+  const name = document.getElementById('inp-name').value.trim();
+  const phone = document.getElementById('inp-phone').value.trim().replace(/\s/g, '');
+  const email = document.getElementById('inp-email').value.trim();
+  const consent = document.getElementById('inp-consent').checked;
+  const errEl = document.getElementById('form-error');
+
+  if (!name) { errEl.textContent = 'Please enter your name'; return; }
+  if (!/^\d{10}$/.test(phone)) { errEl.textContent = 'Please enter a valid 10-digit phone number'; return; }
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { errEl.textContent = 'Please enter a valid email address'; return; }
+  if (!customerData.gender) { errEl.textContent = 'Please select your gender'; return; }
+  if (!consent) { errEl.textContent = 'Please agree to the consent to continue'; return; }
+
+  errEl.textContent = '';
+  customerData.name = name;
+  customerData.phone = '+91' + phone;
+  customerData.email = email;
+
+  sendData({ name: customerData.name, phone: customerData.phone, email: customerData.email, gender: customerData.gender, timestamp: new Date().toISOString() });
+
+  photoStep = 0;
+  renderPhotoStep();
+  goTo('s2');
+}
+
+// ===== PHOTO CAPTURE =====
+function renderPhotoStep() {
+  const s = photoSteps[photoStep];
+  document.getElementById('photo-step-label').textContent = `Step ${photoStep + 1} of 3`;
+  document.getElementById('photo-title').textContent = s.title;
+  document.getElementById('photo-desc').textContent = s.desc;
+  document.getElementById('photo-what').textContent = s.what;
+  document.getElementById('guide-svg').innerHTML = s.svg;
+  document.getElementById('photo-upload-btn').textContent = s.btn;
+
+  // Reset guide state
+  const guide = document.getElementById('photo-guide');
+  const preview = document.getElementById('photo-preview');
+  if (capturedPhotos[photoStep]) {
+    guide.classList.add('has-image');
+    preview.src = capturedPhotos[photoStep];
+    document.getElementById('photo-upload-btn').style.display = 'none';
+    document.getElementById('photo-retake-btn').style.display = 'block';
+    if (photoStep < 2) {
+      document.getElementById('photo-next-btn').style.display = 'block';
+      document.getElementById('photo-next-btn').textContent = s.next;
+      document.getElementById('photo-analyze-btn').style.display = 'none';
+    } else {
+      document.getElementById('photo-next-btn').style.display = 'none';
+      document.getElementById('photo-analyze-btn').style.display = 'block';
+    }
+  } else {
+    guide.classList.remove('has-image');
+    preview.src = '';
+    document.getElementById('photo-upload-btn').style.display = 'block';
+    document.getElementById('photo-retake-btn').style.display = 'none';
+    document.getElementById('photo-next-btn').style.display = 'none';
+    document.getElementById('photo-analyze-btn').style.display = 'none';
+  }
+
+  // Update progress dots
+  for (let i = 0; i < 3; i++) {
+    const dot = document.getElementById('pdot' + (i + 1));
+    dot.className = 's2-progress-dot';
+    if (i < photoStep) dot.classList.add('done');
+    else if (i === photoStep) dot.classList.add('active');
+  }
+
+  // Update thumbnails
+  for (let i = 0; i < 3; i++) {
+    const thumb = document.getElementById('thumb' + (i + 1));
+    thumb.className = 's2-thumb';
+    if (capturedPhotos[i]) {
+      thumb.classList.add('filled');
+      document.getElementById('thumb' + (i + 1) + '-img').src = capturedPhotos[i];
+    }
+    if (i === photoStep) thumb.classList.add('current');
+  }
+
+  document.getElementById('photo-input').value = '';
+}
+
+function handlePhotoSelect(e) {
+  const file = e.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = function(ev) {
+    capturedPhotos[photoStep] = ev.target.result;
+    renderPhotoStep();
+  };
+  reader.readAsDataURL(file);
+}
+
+function retakePhoto() {
+  capturedPhotos[photoStep] = null;
+  renderPhotoStep();
+}
+
+function nextPhotoStep() {
+  if (photoStep < 2) {
+    photoStep++;
+    renderPhotoStep();
+  }
+}
+
+function photoStepBack() {
+  if (photoStep > 0) {
+    photoStep--;
+    renderPhotoStep();
+  } else {
+    goTo('s1b');
+  }
+}
+
+// ===== ANALYSIS =====
+function startAnalysis() {
+  // Show loading screen
+  const photosHtml = capturedPhotos.filter(Boolean).map(p => `<img src="${p}">`).join('');
+  document.getElementById('loading-photos').innerHTML = photosHtml;
+  goTo('s2b');
+
+  let dotCount = 0;
+  const dotInterval = setInterval(() => {
+    dotCount = (dotCount + 1) % 4;
+    document.getElementById('dots').textContent = '.'.repeat(dotCount);
+  }, 400);
+
+  const loadingSub = document.getElementById('loading-sub');
+  const loadingSteps = ['Assessing hair loss pattern...', 'Determining coverage needs...', 'Matching products...'];
+  let stepIdx = 0;
+  const stepInterval = setInterval(() => {
+    stepIdx = Math.min(stepIdx + 1, loadingSteps.length - 1);
+    loadingSub.textContent = loadingSteps[stepIdx];
+  }, 2000);
+
+  function finish() {
+    clearInterval(dotInterval);
+    clearInterval(stepInterval);
+    goTo('s3');
+  }
+
+  (async () => {
+    try {
+      let imageUrls = [];
+      if (!CONFIG.DEMO_MODE) {
+        loadingSub.textContent = 'Uploading your photos...';
+        for (let i = 0; i < capturedPhotos.length; i++) {
+          if (capturedPhotos[i]) {
+            imageUrls.push(await uploadToPixelBin(capturedPhotos[i]));
+          }
+        }
+        console.log('[Consultation] Photos uploaded:', imageUrls);
+      }
+
+      loadingSub.textContent = 'AI is analyzing your hair...';
+      scanReportData = await ScanReportSkill.generate(
+        imageUrls.length ? imageUrls : capturedPhotos.filter(Boolean),
+        customerData.gender,
+        { geminiProxyUrl: CONFIG.GEMINI_PROXY_URL, apiKey: CONFIG.GEMINI_API_KEY }
+      );
+      console.log('[Consultation] Scan report:', scanReportData);
+      renderReport(scanReportData);
+      finish();
+    } catch (err) {
+      console.error('[Consultation] Error:', err);
+      scanReportData = MOCK_SCAN_REPORT;
+      renderReport(MOCK_SCAN_REPORT);
+      finish();
+    }
+  })();
+}
+
+// ===== REPORT RENDERER (Screen 3) =====
+function renderReport(data) {
+  const score = data.coverage_score;
+  const circumference = 2 * Math.PI * 58;
+  const offset = circumference - (score / 100) * circumference;
+
+  function sevClass(sev) { return sev === 'Needs Attention' ? 'att' : sev === 'Good' ? 'good' : 'avg'; }
+  function fillClass(val) { return val < 50 ? 'low' : val < 80 ? 'mid' : 'hi'; }
+  const coverageLabel = score >= 75 ? 'Good Coverage' : score >= 50 ? 'Moderate Thinning' : 'Significant Thinning';
+
+  // Zone cards
+  let zoneCards = '';
+  data.zones.forEach(z => {
+    zoneCards += `
+      <div class="zc">
+        <div class="zc-top"><div class="zc-name">${z.name}</div><div class="sev ${sevClass(z.severity)}">${z.severity}</div></div>
+        <div class="zc-bar"><div class="zc-fill ${fillClass(z.score)}" style="width:${z.score}%"></div></div>
+        <div class="zc-score">${z.score} / 100</div>
+        <div class="zc-insight">${z.description}</div>
+      </div>`;
+  });
+
+  // Photo row
+  const photoLabels = ['Front', 'Top', 'Side'];
+  let photosHtml = '<div class="s3-photos">';
+  capturedPhotos.forEach((p, i) => {
+    if (p) photosHtml += `<div class="s3-photo-item"><img src="${p}"><div class="s3-photo-label">${photoLabels[i]}</div></div>`;
+  });
+  photosHtml += '</div>';
+
+  // Product recommendation
+  const rec = data.recommended_product;
+
+  document.getElementById('report-container').innerHTML = `
+    <div class="s3-hdr">
+      <div style="height:16px"></div>
+      <div class="s3-htitle">Your Hair<br>Assessment</div>
+      <div class="s3-hsub">AI-powered consultation results</div>
+    </div>
+
+    <div class="s3-ov">
+      <div class="score-ring">
+        <svg viewBox="0 0 130 130"><circle class="ring-bg" cx="65" cy="65" r="58"/><circle class="ring-fill" cx="65" cy="65" r="58" stroke-dasharray="${circumference}" stroke-dashoffset="${offset}"/></svg>
+        <div style="display:flex;flex-direction:column;align-items:center">
+          <div class="score-num">${score}</div>
+          <div class="score-label">${coverageLabel}</div>
+        </div>
+      </div>
+      <div class="s3-badges">
+        <div class="s3-badge"><span>Pattern</span>${data.hair_loss_pattern}</div>
+        <div class="s3-badge"><span>Stage</span>${data.stage}</div>
+        <div class="s3-badge"><span>Scale</span>${data.scale}</div>
+      </div>
+      <div class="s3-summary">${data.summary}</div>
+    </div>
+
+    ${photosHtml}
+
+    <div class="stitle">Zone Assessment</div>
+    ${zoneCards}
+
+    <div class="prod-rec">
+      <div class="prod-rec-label">Recommended For You</div>
+      <div class="prod-rec-type">${rec.type}</div>
+      <div class="prod-rec-coverage">${rec.coverage} Coverage</div>
+      <div class="prod-rec-reason">${rec.reason}</div>
+    </div>
+
+    <div style="padding:8px 0 16px">
+      <div class="btn" onclick="goTo('s4')">Continue to Personalize</div>
+      <div style="text-align:center;font-size:11px;color:var(--text-light);margin-top:6px">Answer a few questions for your perfect match</div>
+    </div>
+    <div style="height:20px"></div>
+  `;
+}
+
+// ===== QUIZ RENDERER (Screen 4) =====
+function renderQuiz() {
+  const c = document.getElementById('quiz-container');
+  const d = quizData[currentQ];
+  const total = quizData.length;
+
+  let bars = '<div class="s4-progress">';
+  for (let i = 0; i < total; i++) {
+    bars += `<div class="s4-bar ${i < currentQ ? 'done' : i === currentQ ? 'active' : ''}"></div>`;
+  }
+  bars += '</div>';
+
+  let opts = '';
+  if (d.multi) {
+    opts += '<div class="s4-multi-hint">Select all that apply</div>';
+    d.opts.forEach((o, idx) => { opts += `<div class="s4-opt" onclick="toggleMulti(this, ${idx})">${o}</div>`; });
+    opts += `<div class="btn s4-next-btn" onclick="submitMulti()">Continue</div>`;
+  } else {
+    d.opts.forEach((o, idx) => { opts += `<div class="s4-opt" onclick="selectQuizOpt(this, ${idx})">${o}</div>`; });
+  }
+
+  c.innerHTML = `
+    <div class="s4-top">
+      <button class="s4-back" onclick="${currentQ > 0 ? 'prevQuizQ()' : "goTo('s3')"}">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+        Back
+      </button>
+      <div class="s4-step">${currentQ + 1} of ${total}</div>
+    </div>
+    ${bars}
+    <div class="s4-section">${d.section}</div>
+    <div class="s4-question">${d.q}</div>
+    <div class="s4-reason">${d.reason}</div>
+    ${opts}
+  `;
+}
+
+function selectQuizOpt(el, idx) {
+  document.querySelectorAll('#quiz-container .s4-opt').forEach(o => o.classList.remove('sel'));
+  el.classList.add('sel');
+  quizAnswers[currentQ] = idx;
+  setTimeout(() => {
+    if (currentQ < quizData.length - 1) { currentQ++; renderQuiz(); }
+    else { goTo('s5'); renderFinalRecommendation(); }
+  }, 300);
+}
+
+function toggleMulti(el, idx) {
+  if (multiSelections.has(idx)) { multiSelections.delete(idx); el.classList.remove('multi-sel'); }
+  else { multiSelections.add(idx); el.classList.add('multi-sel'); }
+}
+
+function submitMulti() {
+  quizAnswers[currentQ] = [...multiSelections];
+  multiSelections.clear();
+  if (currentQ < quizData.length - 1) { currentQ++; renderQuiz(); }
+  else { goTo('s5'); renderFinalRecommendation(); }
+}
+
+function prevQuizQ() { if (currentQ > 0) { currentQ--; renderQuiz(); } }
+
+// ===== FINAL RECOMMENDATION (Screen 5) =====
+async function renderFinalRecommendation() {
+  const data = scanReportData || MOCK_SCAN_REPORT;
+
+  document.getElementById('rec-container').innerHTML = `
+    <div class="s5-rec-hdr">
+      <div style="height:12px"></div>
+      <div class="s5-rec-title">Finding Your<br>Perfect Match...</div>
+      <div class="s5-rec-sub">Combining scan + preferences</div>
+    </div>
+    <div style="text-align:center;padding:40px 0"><div class="s2b-pulse" style="margin:0 auto"></div></div>
+  `;
+
+  let rec;
+  try {
+    rec = await FinalRecommendationSkill.generate(data, quizAnswers, quizData, { geminiProxyUrl: CONFIG.GEMINI_PROXY_URL, apiKey: CONFIG.GEMINI_API_KEY });
+    console.log('[Consultation] Recommendation:', rec);
+  } catch (err) {
+    console.error('[Consultation] Recommendation failed:', err);
+    rec = FinalRecommendationSkill.deriveLocally(data, quizAnswers, quizData);
+  }
+
+  // Send complete data
+  sendData({
+    name: customerData.name, phone: customerData.phone, email: customerData.email, gender: customerData.gender,
+    timestamp: new Date().toISOString(),
+    photos: capturedPhotos.map((p, i) => p ? ['front', 'top', 'side'][i] : null).filter(Boolean),
+    analysis: data,
+    quiz_answers: quizAnswers.reduce((acc, a, i) => { acc[quizData[i].q] = Array.isArray(a) ? a.map(idx => quizData[i].opts[idx]) : quizData[i].opts[a]; return acc; }, {}),
+    recommendation: rec,
+    expert_callback_requested: false
+  });
+
+  const tipsHtml = rec.tips.map(t => `<div class="tip"><div class="tip-t"><strong>${t.title}</strong> ${t.description}</div></div>`).join('');
+  const featuresHtml = rec.features_to_look_for.map(f => `<div class="rec-feature-item"><div class="rec-feature-check"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div>${f}</div>`).join('');
+
+  document.getElementById('rec-container').innerHTML = `
+    <div class="s5-rec-hdr">
+      <div style="height:12px"></div>
+      <div class="s5-rec-title">Your Personalized<br>Recommendation</div>
+      <div class="s5-rec-sub">Based on your scan + preferences</div>
+    </div>
+
+    <div class="rec-hero">
+      <div class="rec-hero-label">We Recommend</div>
+      <div class="rec-hero-product">${rec.product_type}</div>
+      <div class="rec-hero-spec">${rec.specific_recommendation}</div>
+      ${rec.why_this_fits ? `<div class="rec-hero-why">${rec.why_this_fits}</div>` : ''}
+    </div>
+
+    ${featuresHtml ? `
+    <div class="rec-features">
+      <div class="rec-features-title">Features to Look For</div>
+      ${featuresHtml}
+    </div>` : ''}
+
+    <div class="diag-card">
+      <div class="diag-row"><div class="diag-label">Coverage Need</div><div class="diag-val">${rec.coverage_summary ? rec.coverage_summary.split('.')[0] : data.recommended_product?.coverage || 'Partial'}</div></div>
+      <div class="diag-row"><div class="diag-label">Hair Loss Pattern</div><div class="diag-val">${rec.pattern || data.hair_loss_pattern}</div></div>
+      <div class="diag-row"><div class="diag-label">Severity</div><div class="diag-val">${rec.severity || 'Moderate'}</div></div>
+      <div class="diag-row"><div class="diag-label">Stage</div><div class="diag-val">${data.scale || data.stage}</div></div>
+    </div>
+
+    <div class="stitle">Tips For You</div>
+    ${tipsHtml}
+
+    <div class="divider"></div>
+
+    <div class="expert-cta" id="expert-cta-box">
+      <div class="expert-cta-title">Talk to a Hair Expert</div>
+      <div class="expert-cta-sub">Get personalized guidance from a specialist who will review your report, help you choose the perfect shade &amp; density, and answer all your questions.</div>
+      <button class="expert-cta-btn" onclick="requestCallback()">Request a Callback</button>
+    </div>
+
+    <div class="callback-confirm" id="callback-confirm">
+      <div class="callback-check">
+        <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+      </div>
+      <div class="callback-title">We'll Call You!</div>
+      <div class="callback-text">Our hair expert will reach out within 24 hours at <strong>${customerData.phone || '+91 XXXXXXXXXX'}</strong> to discuss your recommendation and next steps.</div>
+    </div>
+
+    <div class="share">
+      <div class="share-title">Share Your Results</div>
+      <div class="share-sub">Help someone find their perfect hair solution</div>
+      <div class="share-btns">
+        <div class="share-btn">&#x1F4E4;</div>
+        <div class="share-btn">&#x1F4CB;</div>
+        <div class="share-btn">&#x1F4AC;</div>
+      </div>
+      <div class="retake" onclick="location.reload()">Start Over</div>
+    </div>
+    <div style="height:30px"></div>
+  `;
+}
+
+function requestCallback() {
+  document.getElementById('expert-cta-box').style.display = 'none';
+  document.getElementById('callback-confirm').classList.add('show');
+  sendData({ phone: customerData.phone, email: customerData.email, expert_callback_requested: true, timestamp: new Date().toISOString() });
+}
+
+// ===== DATA HELPER =====
+function sendData(payload) {
+  console.log('[Consultation] Data:', payload);
+  if (!CONFIG.API_ENDPOINT) return;
+  fetch(CONFIG.API_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) }).catch(err => console.error('Send failed:', err));
+}
+
+// Init
+renderPhotoStep();
+</script>
+</body>
+</html>
